@@ -1,0 +1,130 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3a7d44" />
+  <title>Shop - FreshMart</title>
+  <meta name="description" content="Browse our full selection of farm-fresh produce, artisan bakery goods, and premium dairy products." />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://t.contentsquare.net/uxa/8adf50b7e3630.js"></script>
+</head>
+<body>
+
+  <!-- Navbar (solid variant) -->
+  <header class="navbar navbar--solid" id="navbar">
+    <nav class="navbar__inner">
+      <a href="index.html" class="navbar__logo">FreshMart</a>
+
+      <ul class="navbar__links">
+        <li><a href="index.html" class="navbar__link">Home</a></li>
+        <li><a href="shop.html" class="navbar__link">Shop</a></li>
+        <li>
+          <a href="cart.html" class="navbar__cart-link">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="sr-only">Cart</span>
+            <span class="navbar__cart-badge navbar__cart-badge--hidden" id="nav-cart-badge">0</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="navbar__mobile-controls">
+        <a href="cart.html" class="navbar__cart-link">
+          <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="sr-only">Cart</span>
+          <span class="navbar__cart-badge navbar__cart-badge--hidden" id="nav-cart-badge-mobile">0</span>
+        </a>
+        <button class="navbar__hamburger" id="hamburger-btn" aria-label="Toggle menu">
+          <svg class="icon--lg" id="hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg class="icon--lg" id="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="navbar__mobile-menu" id="mobile-menu">
+      <a href="index.html" class="navbar__mobile-link">Home</a>
+      <a href="shop.html" class="navbar__mobile-link">Shop</a>
+    </div>
+  </header>
+
+  <main class="shop">
+    <div class="container shop__content">
+      <!-- Header -->
+      <div class="shop__header">
+        <p class="shop__label">Our products</p>
+        <h1 class="shop__title">The Shop</h1>
+      </div>
+
+      <!-- Filters -->
+      <div class="shop__filters">
+        <div class="shop__categories" id="category-filters">
+          <button class="shop__category-btn shop__category-btn--active" data-category="all">All</button>
+          <button class="shop__category-btn shop__category-btn--inactive" data-category="produce">Produce</button>
+          <button class="shop__category-btn shop__category-btn--inactive" data-category="bakery">Bakery</button>
+          <button class="shop__category-btn shop__category-btn--inactive" data-category="dairy">Dairy</button>
+        </div>
+        <div class="shop__search">
+          <svg class="icon--sm shop__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            placeholder="Search products..."
+            class="shop__search-input"
+            id="search-input"
+          />
+        </div>
+      </div>
+
+      <!-- Product Grid (populated by JS) -->
+      <div class="product-grid" id="product-grid"></div>
+
+      <!-- Empty state (hidden by default) -->
+      <div class="shop__empty" id="shop-empty" style="display:none;">
+        <p class="shop__empty-title">No products found</p>
+        <p class="shop__empty-text">Try adjusting your search or filter to find what you're looking for.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="index.html" class="footer__logo">FreshMart</a>
+      <ul class="footer__links">
+        <li><a href="index.html" class="footer__link">Home</a></li>
+        <li><a href="shop.html" class="footer__link">Shop</a></li>
+        <li><a href="cart.html" class="footer__link">Cart</a></li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 FreshMart. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      initShopPage();
+    });
+  </script>
+</body>
+</html>
